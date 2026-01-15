@@ -1,9 +1,23 @@
 import React, { useState, useEffect } from 'react';
-import { Database, Trash2, Check, RotateCcw, EyeOff, Eye, Upload } from 'lucide-react';
+import { Database, Trash2, Check, RotateCcw, EyeOff, Eye } from 'lucide-react';
 import CakeParts from './components/CakeParts';
-import { CakeData, CakeLayer } from './types';
+import { CakeData } from './types';
 import { initialData } from './initialData';
 import { TOPPERS, MIDDLE_LAYERS, BASE_LAYERS } from './constants';
+
+// 定义组件类型
+interface ComponentItem {
+  id: string;
+  name: string;
+  svgContent: string;
+}
+
+// 定义组件集合类型
+interface ComponentsType {
+  topper: ComponentItem[];
+  middle: ComponentItem[];
+  base: ComponentItem[];
+}
 
 const STORAGE_KEY = 'happy-cake-builder-draft';
 const COMPONENTS_STORAGE_KEY = 'happy-cake-builder-components';
@@ -55,12 +69,12 @@ const App: React.FC = () => {
     base: false
   });
   // 动态管理组件列表
-  const [components, setComponents] = useState(initializeComponents());
+  const [components, setComponents] = useState<ComponentsType>(initializeComponents());
   // 文件输入引用，用于批量上传
   const fileInputRefs = {
-    topper: React.createRef<HTMLInputElement>(null),
-    middle: React.createRef<HTMLInputElement>(null),
-    base: React.createRef<HTMLInputElement>(null)
+    topper: React.createRef<HTMLInputElement>(),
+    middle: React.createRef<HTMLInputElement>(),
+    base: React.createRef<HTMLInputElement>()
   };
 
   // 保存蛋糕数据到 localStorage
